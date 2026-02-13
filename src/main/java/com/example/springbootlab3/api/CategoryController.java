@@ -22,10 +22,20 @@ public class CategoryController {
         return categoryService.getAllCategories();
     }
 
+    @GetMapping("/{category_Id}")
+    public Category getCategoryById(@PathVariable Long category_Id){
+        return categoryService.getCategoryById(category_Id);
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Category createCategory(@RequestBody Category category){
         return categoryService.createCategory(category);
+    }
+
+    @DeleteMapping("/{category_Id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCategory(@PathVariable Long category_Id){
+        categoryService.deleteCategory(category_Id);
     }
 }

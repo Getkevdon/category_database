@@ -2,7 +2,6 @@ package com.example.springbootlab3.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import com.example.springbootlab3.domain.Product;
 
 @Entity
 public class Product {
@@ -15,7 +14,7 @@ public class Product {
     private double product_Price;
 
         @ManyToOne(optional = false)
-        @JoinColumn(name = "category_Id")
+        @JoinColumn(name = "category")
         @JsonBackReference
         private Category category;
 

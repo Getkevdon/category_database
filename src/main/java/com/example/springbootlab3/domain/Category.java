@@ -1,6 +1,5 @@
 package com.example.springbootlab3.domain;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
@@ -11,11 +10,11 @@ import java.util.List;
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long category_Id;
+    private Long id;
 
     private String category_Name;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<Product> products = new ArrayList<>();
 
@@ -39,11 +38,11 @@ public class Category {
 
 
     public Long getCategoryId() {
-        return category_Id;
+        return id;
     }
 
-    public void setCategoryId(Long category_Id) {
-        this.category_Id = category_Id;
+    public void setCategoryId(Long Id) {
+        this.id = id;
     }
 
     public String getCategoryName() {

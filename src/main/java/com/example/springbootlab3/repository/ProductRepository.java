@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    List<Product> findByCategoryId(Long category_Id);
+    List<Product> findByCategoryId(Long categoryId);
 
-    long countByCategoryId(Long category_Id);
+    long countByCategoryId(Long Id);
 }
